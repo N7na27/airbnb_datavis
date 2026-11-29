@@ -1,0 +1,109 @@
+Loaded listings_clean.csv - 36932 rows x 21 columns
+
+--- info() ---
+<class 'pandas.DataFrame'>
+RangeIndex: 36932 entries, 0 to 36931
+Data columns (total 21 columns):
+ #   Column                        Non-Null Count  Dtype  
+---  ------                        --------------  -----  
+ 0   host_response_time            32728 non-null  str    
+ 1   host_response_rate            32728 non-null  float64
+ 2   host_is_superhost             35782 non-null  float64
+ 3   neighbourhood_cleansed        36932 non-null  str    
+ 4   neighbourhood_group_cleansed  36932 non-null  str    
+ 5   latitude                      36932 non-null  float64
+ 6   longitude                     36932 non-null  float64
+ 7   property_type                 36932 non-null  str    
+ 8   room_type                     36932 non-null  str    
+ 9   accommodates                  36932 non-null  int64  
+ 10  bathrooms                     36920 non-null  float64
+ 11  bedrooms                      36788 non-null  float64
+ 12  beds                          36825 non-null  float64
+ 13  price                         36932 non-null  float64
+ 14  minimum_nights                36932 non-null  int64  
+ 15  availability_365              36932 non-null  int64  
+ 16  number_of_reviews             36932 non-null  int64  
+ 17  review_scores_rating          28000 non-null  float64
+ 18  instant_bookable              36932 non-null  int64  
+ 19  log_price                     36932 non-null  float64
+ 20  host_years                    36932 non-null  float64
+dtypes: float64(11), int64(5), str(5)
+memory usage: 5.9 MB
+
+--- describe() ---
+       host_response_rate  host_is_superhost  latitude  longitude  accommodates  bathrooms  bedrooms      beds     price  minimum_nights  availability_365  number_of_reviews  review_scores_rating  instant_bookable  log_price  host_years
+count            32728.00           35782.00  36932.00   36932.00      36932.00   36920.00  36788.00  36825.00  36932.00        36932.00           36932.0           36932.00              28000.00          36932.00   36932.00    36932.00
+mean                 0.95               0.44     34.06    -118.31          4.12       1.61      1.75      2.23    238.77           16.09             230.6              41.33                  4.78              0.28       5.10        6.70
+std                  0.17               0.50      0.15       0.17          2.85       1.11      1.31      1.78    284.28           19.94             112.6              85.92                  0.41              0.45       0.81        3.67
+min                  0.00               0.00     33.34    -118.92          1.00       0.00      0.00      0.00     10.00            1.00               0.0               0.00                  1.00              0.00       2.40        0.00
+25%                  1.00               0.00     34.00    -118.41          2.00       1.00      1.00      1.00     97.00            2.00             136.0               1.00                  4.75              0.00       4.58        3.29
+50%                  1.00               0.00     34.06    -118.34          4.00       1.00      1.00      2.00    154.00            5.00             254.0               8.00                  4.90              0.00       5.04        7.29
+75%                  1.00               1.00     34.11    -118.23          6.00       2.00      2.00      3.00    255.00           30.00             343.0              42.00                  5.00              1.00       5.55        9.48
+max                  1.00               1.00     34.81    -117.65         16.00      50.00     50.00     50.00   2500.00          365.00             365.0            3024.00                  5.00              1.00       7.82       16.19
+
+--- value_counts(): room_type ---
+room_type
+Entire home/apt    28446
+Private room        7868
+Shared room          506
+Hotel room           112
+Name: count, dtype: int64
+
+--- corr() with log_price ---
+log_price               1.000
+price                   0.833
+accommodates            0.661
+bedrooms                0.622
+bathrooms               0.537
+beds                    0.497
+review_scores_rating    0.091
+instant_bookable        0.057
+host_is_superhost       0.049
+host_years              0.041
+availability_365        0.039
+host_response_rate      0.036
+number_of_reviews      -0.046
+latitude               -0.056
+minimum_nights         -0.090
+longitude              -0.279
+Name: log_price, dtype: float64
+
+Saved hist_clean.png and scatter_matrix.png
+
+Train set: 29545 rows | Test set: 7387 rows
+Prepared training data: 29545 rows x 211 columns
+
+Ridge Regression (RMSE of log price)
+Scores: [0.4208 0.444  0.4199 0.4124 0.4134]
+Mean: 0.4221
+Standard deviation: 0.0115
+
+Random Forest (RMSE of log price)
+Scores: [0.3571 0.3494 0.3546 0.3469 0.346 ]
+Mean: 0.3508
+Standard deviation: 0.0043
+
+Tuned Random Forest (RMSE of log price)
+Scores: [0.3493 0.3429 0.3458 0.3368 0.3352]
+Mean: 0.342
+Standard deviation: 0.0053
+
+--- Top 10 feature importances ---
+num__bedrooms                     0.182
+num__bathrooms                    0.130
+num__accommodates                 0.127
+num__longitude                    0.076
+cat__room_type_Entire home/apt    0.066
+num__beds                         0.045
+num__latitude                     0.044
+cat__room_type_Private room       0.037
+num__host_years                   0.030
+num__availability_365             0.023
+dtype: float64
+
+--- Test set results ---
+Test RMSE (log price): 0.3282
+Test R^2: 0.8354
+Median error: $24.27 per night
+
+CV RMSE 0.342 vs Test RMSE 0.3282

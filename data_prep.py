@@ -1,9 +1,11 @@
-"""
-Name: Nina Zhang
-Course: ACAD 191 - Data Visualization, Fall 2026
-Email: your_email@usc.edu
-Final Project - Stage 1: Prepare and organize the LA Airbnb listings data
-"""
+'''
+Nina Zhang & Ellie Lin-Stevens
+ACAD 191, Fall 2026
+nzhang21@usc.edu & elinstev@usc.edu
+Final Project
+'''
+
+# Stage 1: Prepare and organize the LA Airbnb listings data
 
 import sys
 
